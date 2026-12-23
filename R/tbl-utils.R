@@ -186,7 +186,19 @@ interval.default <- function(x) stop_generic(x, .Generic)
 interval.difftime <- function(x) {
 
   dif <- diff(x)
-  res <- min(dif[dif > 0], na.rm = TRUE)
+  dif <- dif[is_true(dif > 0)]
+
+  if (length(dif)) {
+    res <- min(dif)
+  } else {
+    res <- as.difftime(1L, units = units(x))
+    if (!obeys_interval(x, res)) {
+      nz <- abs(x[is_true(x != 0)])
+      if (length(nz)) {
+        res <- min(nz)
+      }
+    }
+  }
 
   assert_that(obeys_interval(x, res))
 
