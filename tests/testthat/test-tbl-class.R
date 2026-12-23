@@ -162,6 +162,42 @@ test_that("win_tbl constructors", {
 
   expect_error(as_win_tbl(as.matrix(dat)))
   expect_error(as_win_tbl(as.matrix(dat, by_ref = TRUE)))
+
+  expect_warning(
+    expect_equal(interval(ts_tbl(a = 1, b = hours(1))), hours(1L)),
+    NA
+  )
+  expect_warning(
+    expect_equal(interval(ts_tbl(a = 1, b = hours(0))), hours(1L)),
+    NA
+  )
+  expect_warning(
+    expect_equal(
+      interval(
+        win_tbl(a = integer(), b = hours(integer()), c = mins(integer()))
+      ),
+      hours(1L)
+    ),
+    NA
+  )
+  expect_equal(
+    interval(win_tbl(a = 1:2, b = hours(c(1, 1)), c = mins(c(30, 60)))),
+    hours(1L)
+  )
+  expect_equal(
+    interval(win_tbl(a = 1, b = hours(0.5), c = mins(30))),
+    hours(0.5)
+  )
+
+  res <- as_id_tbl(
+    data.table::data.table(id = 1, start = hours(1), end = hours(2)),
+    id_vars = "id"
+  )
+  out <- as_win_tbl(res, index_var = "start", dur_var = "end", by_ref = TRUE)
+
+  expect_true(is_win_tbl(out))
+  expect_true(is_win_tbl(res))
+  expect_equal(interval(out), hours(1L))
 })
 
 test_that("icu_tbl coercion", {
