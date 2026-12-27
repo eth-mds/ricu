@@ -1112,7 +1112,7 @@ cfg <- list(
       ),
       eicu = list(
         list(ids = "magnesium", table = "lab", sub_var = "labname",
-          callback = "convert_unit(binary_op(`/`, 1.215), 'mg/dL', 'mEq/L')"
+          callback = "convert_unit(binary_op(`*`, 1.215), 'mg/dL', 'mEq/L')"
         )
       ),
       hirid = list(
